@@ -64,7 +64,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
   const inviteUrl = `${process.env.APP_URL ?? process.env.BETTER_AUTH_URL ?? "http://localhost:3000"}/invite/${group.inviteCode}`;
 
   return (
-    <div className="flex flex-col gap-8">
+    <div className="flex flex-col gap-8 bg-green min-h-screen">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="font-heading text-3xl font-semibold">{group.name}</h1>

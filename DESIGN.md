@@ -13,6 +13,7 @@ Set in `src/app/globals.css`. Never write a colour in a component.
 | `--muted` / `--muted-foreground` | pale cream `oklch(0.955 0.012 75)` / soft brown `oklch(0.48 0.03 50)` | muted brown `oklch(0.28 0.02 40)` / soft cream `oklch(0.72 0.02 70)` | Secondary surfaces, timestamps, help text |
 | `--border` | `oklch(0.88 0.02 70)` | `oklch(1 0 0 / 12%)` | Card and input edges, separators |
 | `--destructive` | `oklch(0.55 0.22 27)` | `oklch(0.7 0.2 27)` | Delete only — never for emphasis |
+| `--green` | `oklch(0.02 0.25 45)` | `oklch(0.01 0.15 35)` | Main background for pages and sections |
 
 ## Type
 

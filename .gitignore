@@ -42,3 +42,5 @@ next-env.d.ts
 
 # user uploads (local dev; production uses Vercel Blob)
 /public/uploads
+
+.vercel

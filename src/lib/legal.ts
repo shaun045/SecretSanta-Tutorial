@@ -1,7 +1,7 @@
 export const legal = {
   appName: "Secret Santa",
-  entity: null as string | null,
-  contactEmail: null as string | null,
-  jurisdiction: null as string | null,
+  entity: "Secret Santa",
+  contactEmail: "info@secretsanta-tutorial.vercel.app",
+  jurisdiction: "US",
   lastUpdated: "2026-12-14",
 };

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Blank } from "@/components/legal-blank";
 import { legal } from "@/lib/legal";
 
 export const metadata: Metadata = {
@@ -9,27 +8,27 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <article className="flex flex-col gap-6">
+    <article className="flex flex-col gap-6 bg-green min-h-screen">
       <h1 className="font-heading text-3xl font-semibold">Terms</h1>
       <p className="text-sm text-muted-foreground">Last updated {legal.lastUpdated}.</p>
-
+      
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-xl font-semibold">What this is</h2>
         <p>
           Secret Santa is a free web app for families, friends and teams to organise a gift draw. It is
-          provided as-is, by <Blank field="legal.entity" />.
+          provided as-is, by {legal.entity}.
         </p>
       </section>
-
+      
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-xl font-semibold">Using it</h2>
         <p>
           Sign in with your own Google account, invite people who want to take part, and use the app for
-          lawful gift exchanges. Don&apos;t use it to harass anyone or to upload content you don&apos;t have
+          lawful gift exchanges. Don't use it to harass anyone or to upload content you don't have
           the right to share.
         </p>
       </section>
-
+      
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-xl font-semibold">Your content</h2>
         <p>
@@ -38,7 +37,7 @@ export default function TermsPage() {
           content is removed too.
         </p>
       </section>
-
+      
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-xl font-semibold">Changes and availability</h2>
         <p>
@@ -46,10 +45,10 @@ export default function TermsPage() {
           arrange. Matches are kept secret by the app; keeping that secret after the draw is up to you.
         </p>
       </section>
-
+      
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-xl font-semibold">Contact</h2>
-        <p>Questions can go to <Blank field="legal.contactEmail" />.</p>
+        <p>Questions can go to {legal.contactEmail}.</p>
       </section>
     </article>
   );

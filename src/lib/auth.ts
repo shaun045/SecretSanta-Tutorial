@@ -33,6 +33,14 @@ export const auth = betterAuth({
         },
       }
     : {}),
+  ...(process.env.BETTER_AUTH_EMAIL_AND_PASSWORD === "true"
+    ? {
+        emailAndPassword: {
+          enabled: true,
+          autoSignIn: false,
+        },
+      }
+    : {}),
   session: {
     // A returning device must still be able to list its sessions after a day.
     freshAge: 0,
