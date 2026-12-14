@@ -40,6 +40,8 @@
   "devDependencies": {
     "@playwright/test": "^1.66.0",
     "@tailwindcss/turbopack": "4.3.3",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^7.0.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -50,8 +52,10 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "inngest-cli": "^1.56.0",
+    "jsdom": "^29.1.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
+    "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^1.6.1"
   }
 }
