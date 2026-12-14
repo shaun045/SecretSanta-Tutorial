@@ -41,7 +41,7 @@
     "@playwright/test": "^1.66.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/jest-dom": "^7.0.1",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
