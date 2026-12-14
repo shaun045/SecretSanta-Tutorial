@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <article className="flex flex-col gap-6 bg-green min-h-screen">
+    <article className="flex flex-col gap-6">
       <h1 className="font-heading text-3xl font-semibold">Terms</h1>
       <p className="text-sm text-muted-foreground">Last updated {legal.lastUpdated}.</p>
       
@@ -24,7 +24,7 @@ export default function TermsPage() {
         <h2 className="font-heading text-xl font-semibold">Using it</h2>
         <p>
           Sign in with your own Google account, invite people who want to take part, and use the app for
-          lawful gift exchanges. Don't use it to harass anyone or to upload content you don't have
+          lawful gift exchanges. Don&apos;t use it to harass anyone or to upload content you don&apos;t have
           the right to share.
         </p>
       </section>

@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <article className="flex flex-col gap-6 bg-green min-h-screen">
+    <article className="flex flex-col gap-6">
       <h1 className="font-heading text-3xl font-semibold">Privacy</h1>
       <p className="text-sm text-muted-foreground">Last updated {legal.lastUpdated}.</p>
       
@@ -29,14 +29,14 @@ export default function PrivacyPage() {
         <p>
           The app keeps the groups you create or join, the members of each group, the wish-list items you
           add — including any photo you choose to upload — and the secret matches produced by a draw.
-          All of it lives in Secret Santa's own database.
+          All of it lives in Secret Santa&apos;s own database.
         </p>
       </section>
       
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-xl font-semibold">Who can see it</h2>
         <p>
-          Everyone in a group can see that group's wish lists so they know what to get. A match is
+          Everyone in a group can see that group&apos;s wish lists so they know what to get. A match is
           visible only to the person it belongs to — nobody else, including the person who ran the draw.
         </p>
       </section>
@@ -44,7 +44,7 @@ export default function PrivacyPage() {
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-xl font-semibold">How photos are stored</h2>
         <p>
-          While you're using a local copy of the app, uploaded photos are saved in a folder in the
+          While you&apos;re using a local copy of the app, uploaded photos are saved in a folder in the
           project. Once the app is deployed, uploads go to Vercel Blob instead. No separate tracking or
           analytics service receives them.
         </p>

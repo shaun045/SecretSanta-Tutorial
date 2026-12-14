@@ -27,7 +27,7 @@ export default async function DashboardPage() {
     <div className="flex flex-col gap-8">
       <div>
         <h1 className="font-heading text-3xl font-semibold">Your groups</h1>
-        <p className="text-muted-foreground">Every Secret Santa you're part of, in one place.</p>
+        <p className="text-muted-foreground">Every Secret Santa you&apos;re part of, in one place.</p>
       </div>
       
       <div className="grid gap-6 md:grid-cols-2">

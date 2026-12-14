@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,6 +12,7 @@ import {
 type Mode = "sign-in" | "sign-up";
 
 export function AuthForm({ mode }: { mode: Mode }) {
+  const router = useRouter();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -44,7 +46,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
         });
         if (signInError) throw new Error(signInError.message);
       }
-      window.location.assign("/dashboard");
+      router.push("/dashboard");
     } catch {
       setError(isSignUp ? "Sign-up failed. Check the details and try again." : "Sign-in failed. Check the credentials and try again.");
     } finally {
