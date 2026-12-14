@@ -5,3 +5,4 @@
 - Never change the main/master branch directly.
 - Attach test evidence and screenshots to the PR.
 - Refer to the VISION.md file for the project goals, who it's for and the wish list.
+- Use the Vercel CLI to set up all project dependencies for the development, preview and production environments, and manage environment variables on the user's behalf. Never print secret values.
