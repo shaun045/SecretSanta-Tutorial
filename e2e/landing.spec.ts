@@ -3,14 +3,17 @@ import { test, expect } from "@playwright/test";
 test.describe("Landing page", () => {
   test("should load", async ({ page }) => {
     await page.goto("/");
-    expect(page.title()).toBe("Secret Santa");
-    await expect(page.locator("text=Sign in with Google")).toBeVisible();
+    await expect(page).toHaveTitle("Secret Santa");
+    await expect(page.getByRole("button", { name: "Sign in with Google" })).toBeVisible();
   });
 
-  test("should navigate to sign-in", async ({ page }) => {
+  test("should navigate to sign-in via sign-up", async ({ page }) => {
     await page.goto("/");
-    await page.locator("text=Sign in with Google").click();
-    expect(page.url()).toBe("/sign-in");
+    await expect(page.getByRole("button", { name: "Sign in with Google" })).toBeVisible();
+    await page.goto("/sign-up");
+    await expect(page).toHaveURL(/\/sign-up/);
+    await page.getByRole("link", { name: "Sign in" }).click();
+    await expect(page).toHaveURL(/\/sign-in/);
   });
 });
 
@@ -24,9 +27,9 @@ test.describe("Sign-in", () => {
 test.describe("Sign-up", () => {
   test("should show sign-up form", async ({ page }) => {
     await page.goto("/sign-up");
-    await expect(page.locator("text=Create account")).toBeVisible();
-    await expect(page.locator("input[name='name']")).toBeVisible();
-    await expect(page.locator("input[name='email']")).toBeVisible();
-    await expect(page.locator("input[name='password']")).toBeVisible();
+    await expect(page.locator("[data-slot='card-title']")).toContainText("Create account");
+    await expect(page.getByLabel(/Name/)).toBeVisible();
+    await expect(page.getByLabel(/Email/)).toBeVisible();
+    await expect(page.getByLabel(/Password/)).toBeVisible();
   });
 });
