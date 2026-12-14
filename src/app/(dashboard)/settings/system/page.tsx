@@ -1,15 +1,28 @@
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import { desc } from "drizzle-orm";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { activityDetail, activityLabel } from "@/lib/activity-format";
-import { requireAdmin } from "@/lib/auth-guards";
+import { auth } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { activityLog, jobs } from "@/lib/db/schema";
 import { getSystemStatus } from "@/lib/system-status";
 
 export default async function SystemPage() {
-  await requireAdmin();
+  const session = await auth.api.getSession({ headers: await headers() });
+  if (!session) redirect("/sign-in");
+  if (session.user.role !== "admin") {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle className="font-heading text-xl">Not available</CardTitle>
+          <CardDescription>This page is only for the account that set up Secret Santa.</CardDescription>
+        </CardHeader>
+      </Card>
+    );
+  }
   const db = getDb();
   const [status, activity, jobRows] = await Promise.all([
     getSystemStatus(),
