@@ -25,9 +25,9 @@ const features = [
 
 export default function Home() {
   return (
-    <main className="flex-1">
+    <main className="flex-1 bg-green">
       <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-6 md:px-8">
-        <span className="font-heading text-xl font-semibold">Secret Santa</span>
+        <span className="font-heading text-xl font-semibold text-foreground">Secret Santa</span>
         <div className="flex items-center gap-2">
           <Button variant="ghost" asChild>
             <Link href="/privacy">Privacy</Link>
@@ -55,7 +55,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-muted/50 py-16">
+      <section className="bg-green py-16">
         <div className="mx-auto grid max-w-5xl gap-6 px-4 md:grid-cols-2 md:px-8">
           {features.map((feature) => (
             <Card key={feature.title}>

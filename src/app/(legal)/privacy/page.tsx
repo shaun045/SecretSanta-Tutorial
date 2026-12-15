@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Blank } from "@/components/legal-blank";
 import { legal } from "@/lib/legal";
 
 export const metadata: Metadata = {
@@ -12,15 +11,14 @@ export default function PrivacyPage() {
     <article className="flex flex-col gap-6">
       <h1 className="font-heading text-3xl font-semibold">Privacy</h1>
       <p className="text-sm text-muted-foreground">Last updated {legal.lastUpdated}.</p>
-
+      
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-xl font-semibold">Who runs this</h2>
         <p>
-          Secret Santa is operated by <Blank field="legal.entity" />. You can reach them at{" "}
-          <Blank field="legal.contactEmail" />.
+          Secret Santa is operated by {legal.entity}. You can reach them at {legal.contactEmail}.
         </p>
       </section>
-
+      
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-xl font-semibold">What we store</h2>
         <p>
@@ -34,7 +32,7 @@ export default function PrivacyPage() {
           All of it lives in Secret Santa&apos;s own database.
         </p>
       </section>
-
+      
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-xl font-semibold">Who can see it</h2>
         <p>
@@ -42,7 +40,7 @@ export default function PrivacyPage() {
           visible only to the person it belongs to — nobody else, including the person who ran the draw.
         </p>
       </section>
-
+      
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-xl font-semibold">How photos are stored</h2>
         <p>
@@ -51,7 +49,7 @@ export default function PrivacyPage() {
           analytics service receives them.
         </p>
       </section>
-
+      
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-xl font-semibold">Background work</h2>
         <p>
@@ -59,7 +57,7 @@ export default function PrivacyPage() {
           app keeps its own record of each run so you can see it in the system page.
         </p>
       </section>
-
+      
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-xl font-semibold">What you can do with your data</h2>
         <p>
@@ -68,7 +66,7 @@ export default function PrivacyPage() {
           groups, wish lists and match permanently, with no grace period.
         </p>
       </section>
-
+      
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-xl font-semibold">Cookies</h2>
         <p>
@@ -76,10 +74,10 @@ export default function PrivacyPage() {
           there is no consent banner. We do not load analytics, ad pixels or session-replay scripts.
         </p>
       </section>
-
+      
       <section className="flex flex-col gap-2">
         <h2 className="font-heading text-xl font-semibold">Governing law</h2>
-        <p><Blank field="legal.jurisdiction" /></p>
+        <p>{legal.jurisdiction}</p>
       </section>
     </article>
   );

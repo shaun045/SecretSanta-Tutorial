@@ -29,7 +29,7 @@ export default async function DashboardPage() {
         <h1 className="font-heading text-3xl font-semibold">Your groups</h1>
         <p className="text-muted-foreground">Every Secret Santa you&apos;re part of, in one place.</p>
       </div>
-
+      
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
@@ -43,7 +43,7 @@ export default async function DashboardPage() {
             </form>
           </CardContent>
         </Card>
-
+        
         <Card>
           <CardHeader>
             <CardTitle className="font-heading text-xl">Join a group</CardTitle>
@@ -54,7 +54,7 @@ export default async function DashboardPage() {
           </CardContent>
         </Card>
       </div>
-
+      
       <section className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
           <h2 className="font-heading text-xl font-semibold">All groups</h2>

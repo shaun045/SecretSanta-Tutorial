@@ -7,9 +7,9 @@ import { auth } from "@/lib/auth";
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (!session) redirect("/sign-in");
-
+  
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-green">
       <header className="border-b bg-card/60">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 md:px-8">
           <nav className="flex flex-wrap items-center gap-4">
