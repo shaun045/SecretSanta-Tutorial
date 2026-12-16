@@ -7,6 +7,7 @@ import { requireUser } from "@/lib/auth-guards";
 import { getDb } from "@/lib/db";
 import { groupMembers, wishlistItems } from "@/lib/db/schema";
 import { deleteFile } from "@/lib/storage";
+import { isSafeHttpUrl } from "@/lib/url";
 
 async function assertGroupAccess(groupId: string, userId: string) {
   const rows = await getDb()
@@ -31,6 +32,9 @@ function readFields(formData: FormData) {
   const imageUrl = String(formData.get("imageUrl") ?? "").trim();
   const imagePath = String(formData.get("imagePath") ?? "").trim();
   if (!title || title.length > 120) throw new Error("Give the item a title of 120 characters or fewer.");
+  if (url && !isSafeHttpUrl(url)) {
+    throw new Error("Links must start with http:// or https://.");
+  }
   return { title, url: url || null, imageUrl: imageUrl || null, imagePath: imagePath || null };
 }
 

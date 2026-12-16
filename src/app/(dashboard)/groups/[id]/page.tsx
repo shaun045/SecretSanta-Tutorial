@@ -8,6 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import { CopyButton, DeleteWishlistButton, EditWishlistButton, RunDrawButton, WishlistForm } from "@/components/group-actions";
 import { requireUser } from "@/lib/auth-guards";
 import { getDb } from "@/lib/db";
+import { isSafeHttpUrl } from "@/lib/url";
 import { draws, groupMembers, groups, matches, user, wishlistItems } from "@/lib/db/schema";
 
 export default async function GroupPage({ params }: { params: Promise<{ id: string }> }) {
@@ -160,7 +161,7 @@ export default async function GroupPage({ params }: { params: Promise<{ id: stri
                   <CardDescription>For {item.owner}</CardDescription>
                 </CardHeader>
                 <CardContent className="flex flex-wrap items-center gap-3">
-                  {item.url ? (
+                  {isSafeHttpUrl(item.url) ? (
                     <a href={item.url} target="_blank" rel="noreferrer" className="text-sm text-primary underline underline-offset-4">View link</a>
                   ) : null}
                   {item.ownerId === session.user.id ? (
