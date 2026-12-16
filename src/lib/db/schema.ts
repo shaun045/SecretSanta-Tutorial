@@ -120,6 +120,20 @@ export const jobs = pgTable("jobs", {
   finishedAt: timestamp("finished_at"),
 });
 
+/** Upload ownership record — prevents arbitrary file deletion via wish-list items. */
+export const uploads = pgTable(
+  "uploads",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    pathname: text("pathname").notNull().unique(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (table) => [index("uploads_user_idx").on(table.userId)],
+);
+
 /** A plain-language record of writes, shown on the system page. */
 export const activityLog = pgTable("activity_log", {
   id: uuid("id").primaryKey().defaultRandom(),

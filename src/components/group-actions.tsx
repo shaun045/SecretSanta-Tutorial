@@ -109,8 +109,8 @@ export function EditWishlistButton({
           onSubmit={(event) => {
             event.preventDefault();
             const data = new FormData(event.currentTarget);
+            // imagePath is server-controlled; only send imageUrl so the photo reference is kept
             data.set("imageUrl", item.imageUrl ?? "");
-            data.set("imagePath", item.imagePath ?? "");
             setError(null);
             startTransition(async () => {
               try {
