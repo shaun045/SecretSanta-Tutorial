@@ -57,5 +57,13 @@
     "typescript": "^5",
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^2.1.9"
+  },
+  "overrides": {
+    "inngest": {
+      "zod": "^4.6.6"
+    },
+    "@vercel/cli-config": {
+      "zod": "^4.6.6"
+    }
   }
 }
