@@ -1,0 +1,87 @@
+﻿[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/Shaun Aninon/.codeden/wt/secretsanta/f6e4251c[39m
+
+[90mstderr[2m | src/lib/inngest/security.test.ts[2m > [22m[2m/api/inngest signature enforcement[2m > [22m[2mrejects an unsigned introspection request in a deployed environment
+[22m[39mSignature validation failed
+Error: No x-inngest-signature provided
+    at InngestCommHandler.validateSignature [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:1468:20[90m)[39m
+    at InngestCommHandler.handleAsyncRequest [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:587:36[90m)[39m
+    at [90mC:\Users\Shaun Aninon\.codeden\wt\secretsanta\f6e4251c\[39msrc\lib\inngest\security.test.ts:133:17
+    at [90mfile:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:533:5
+    at runTest [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1056:11[90m)[39m
+    at runSuite [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1205:15[90m)[39m
+    at runSuite [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1205:15[90m)[39m
+    at runFiles [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1262:5[90m)[39m
+    at startTests [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1271:3[90m)[39m
+    at [90mfile:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4mvitest[24m/dist/chunks/runBaseTests.3qpJUEJM.js:126:11
+{ method: [32m'GET'[39m }
+
+[90mstderr[2m | src/lib/inngest/security.test.ts[2m > [22m[2m/api/inngest signature enforcement[2m > [22m[2mrejects a function request signed with the wrong key
+[22m[39mSignature validation failed
+Error: Invalid signature
+    at RequestSignature.#verifySignature [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:1512:112[90m)[39m
+    at RequestSignature.verifySignature [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:1516:4[90m)[39m
+    at InngestCommHandler.validateSignature [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:1471:14[90m)[39m
+    at InngestCommHandler.handleAction [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:841:30[90m)[39m
+    at ServerTiming.wrap [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/helpers/ServerTiming.js:64:11[90m)[39m
+    at handleAndPrepare [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:624:19[90m)[39m
+    at innerHandler [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:672:22[90m)[39m
+    at ServerTiming.wrap [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/helpers/ServerTiming.js:64:11[90m)[39m
+    at [90mC:\Users\Shaun Aninon\.codeden\wt\secretsanta\f6e4251c\[39msrc\lib\inngest\security.test.ts:141:17
+    at [90mfile:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:533:5
+{ method: [32m'POST'[39m }
+
+[90mstderr[2m | src/lib/inngest/security.test.ts[2m > [22m[2m/api/inngest signature enforcement[2m > [22m[2mrejects a function request whose body was tampered with after signing
+[22m[39mSignature validation failed
+Error: Invalid signature
+    at RequestSignature.#verifySignature [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:1512:112[90m)[39m
+    at RequestSignature.verifySignature [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:1516:4[90m)[39m
+    at InngestCommHandler.validateSignature [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:1471:14[90m)[39m
+    at InngestCommHandler.handleAction [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:841:30[90m)[39m
+    at ServerTiming.wrap [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/helpers/ServerTiming.js:64:11[90m)[39m
+    at handleAndPrepare [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:624:19[90m)[39m
+    at innerHandler [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:672:22[90m)[39m
+    at ServerTiming.wrap [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/helpers/ServerTiming.js:64:11[90m)[39m
+    at [90mC:\Users\Shaun Aninon\.codeden\wt\secretsanta\f6e4251c\[39msrc\lib\inngest\security.test.ts:153:17
+    at [90mfile:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:533:5
+{ method: [32m'POST'[39m }
+
+[90mstderr[2m | src/lib/inngest/security.test.ts[2m > [22m[2m/api/inngest signature enforcement[2m > [22m[2mrejects a function request with no signature in a deployed environment
+[22m[39mSignature validation failed
+Error: No x-inngest-signature provided
+    at InngestCommHandler.validateSignature [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:1468:20[90m)[39m
+    at InngestCommHandler.handleAsyncRequest [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:587:36[90m)[39m
+    at [90mC:\Users\Shaun Aninon\.codeden\wt\secretsanta\f6e4251c\[39msrc\lib\inngest\security.test.ts:165:17
+    at [90mfile:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:533:5
+    at runTest [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1056:11[90m)[39m
+    at runSuite [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1205:15[90m)[39m
+    at runSuite [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1205:15[90m)[39m
+    at runFiles [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1262:5[90m)[39m
+    at startTests [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1271:3[90m)[39m
+    at [90mfile:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4mvitest[24m/dist/chunks/runBaseTests.3qpJUEJM.js:126:11
+{ method: [32m'POST'[39m }
+
+[90mstderr[2m | src/lib/inngest/security.test.ts[2m > [22m[2m/api/inngest signature enforcement[2m > [22m[2mrejects an expired signature in a deployed environment
+[22m[39mSignature validation failed
+Error: Signature has expired
+    at RequestSignature.#verifySignature [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:1511:54[90m)[39m
+    at RequestSignature.verifySignature [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:1516:31[90m)[39m
+    at InngestCommHandler.validateSignature [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:1471:46[90m)[39m
+    at InngestCommHandler.handleAsyncRequest [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4minngest[24m/components/InngestCommHandler.js:587:36[90m)[39m
+    at [90mC:\Users\Shaun Aninon\.codeden\wt\secretsanta\f6e4251c\[39msrc\lib\inngest\security.test.ts:172:17
+    at [90mfile:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:533:5
+    at runTest [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1056:11[90m)[39m
+    at runSuite [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1205:15[90m)[39m
+    at runSuite [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1205:15[90m)[39m
+    at runFiles [90m(file:///C:/Users/Shaun%20Aninon/.codeden/wt/secretsanta/f6e4251c/[39mnode_modules/[4m@vitest/runner[24m/dist/index.js:1262:5[90m)[39m
+{ method: [32m'POST'[39m }
+
+ [32mΓ£ô[39m src/lib/inngest/security.test.ts [2m([22m[2m19 tests[22m[2m)[22m[90m 49[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/draw.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m22 passed[39m[22m[90m (22)[39m
+[2m   Start at [22m 11:32:38
+[2m   Duration [22m 2.74s[2m (transform 120ms, setup 790ms, collect 985ms, tests 54ms, environment 1.69s, prepare 293ms)[22m
+
