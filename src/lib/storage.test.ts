@@ -55,10 +55,16 @@ describe("validatePathname", () => {
   });
 
   it("accepts valid wishlist paths", () => {
-    expect(validatePathname("wishlist/file.png")).toBe(true);
-    expect(validatePathname("wishlist/subfolder/file.png")).toBe(true);
     expect(validatePathname("wishlist/abc123.jpg")).toBe(true);
+    expect(validatePathname("wishlist/photo-1.png")).toBe(true);
     expect(validatePathname("wishlist/file-name_with.chars.webp")).toBe(true);
+  });
+
+  it("rejects nested paths and unsafe characters", () => {
+    expect(validatePathname("wishlist/subfolder/file.png")).toBe(false);
+    expect(validatePathname("wishlist/file with spaces.png")).toBe(false);
+    expect(validatePathname("wishlist/semi;colon.png")).toBe(false);
+    expect(validatePathname("wishlist//double.png")).toBe(false);
   });
 });
 
@@ -209,6 +215,27 @@ describe("deleteFile ownership checks", () => {
     vi.mocked(getDb).mockReturnValue(asDb(mockDb));
 
     await expect(deleteFile("wishlist/abc.png", "user-456")).rejects.toThrow("File not found or access denied.");
+    expect(deleteBlob).not.toHaveBeenCalled();
+    expect(deleteLocal).not.toHaveBeenCalled();
+  });
+
+  it("refuses pathnames outside the safe wishlist pattern even with an ownership record", async () => {
+    // Path validation happens before the ownership lookup, so traversal
+    // attempts never reach the database or the storage backend.
+    const mockSelect = {
+      from: vi.fn(() => ({
+        where: vi.fn().mockResolvedValue([{ id: "upload-1" }]),
+      })),
+    };
+    const mockDb = {
+      select: () => mockSelect,
+      delete: vi.fn(() => ({ where: vi.fn().mockResolvedValue(undefined) })),
+    };
+    vi.mocked(getDb).mockReturnValue(asDb(mockDb));
+
+    await expect(deleteFile("../secrets/file.png", "user-123")).rejects.toThrow("Invalid file path.");
+    await expect(deleteFile("/absolute/path.png", "user-123")).rejects.toThrow("Invalid file path.");
+    await expect(deleteFile("other-folder/file.png", "user-123")).rejects.toThrow("Invalid file path.");
     expect(deleteBlob).not.toHaveBeenCalled();
     expect(deleteLocal).not.toHaveBeenCalled();
   });

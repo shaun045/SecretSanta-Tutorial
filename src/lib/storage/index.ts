@@ -27,6 +27,12 @@ export async function saveFile(file: File, folder = "uploads", userId: string): 
 }
 
 export async function deleteFile(pathname: string, userId: string): Promise<void> {
+  // Defense in depth: even with an ownership record, refuse any pathname
+  // outside the safe wishlist pattern (traversal, other folders, etc.).
+  if (!validatePathname(pathname)) {
+    throw new Error("Invalid file path.");
+  }
+
   // Verify ownership before deleting: the pathname must have been uploaded by
   // this user. A record uploaded by anyone else is treated as not found.
   const [record] = await getDb()
@@ -46,9 +52,12 @@ export async function deleteFile(pathname: string, userId: string): Promise<void
 }
 
 /** Validates a pathname against traversal attempts and allowed prefixes. */
+const SAFE_WISHLIST_PATH = /^wishlist\/[A-Za-z0-9._-]+$/;
+
 export function validatePathname(pathname: string): boolean {
   if (!pathname) return false;
   if (pathname.startsWith("/") || pathname.includes("..")) return false;
-  // Only allow wishlist/ prefixed paths
-  return pathname.startsWith("wishlist/");
+  // Only allow single-segment wishlist paths: wishlist/<name> where <name>
+  // contains letters, digits, dots, underscores or dashes only.
+  return SAFE_WISHLIST_PATH.test(pathname);
 }
