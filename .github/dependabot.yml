@@ -1,0 +1,8 @@
+# Keep pinned GitHub Actions commit SHAs up to date:
+# Dependabot opens PRs when a new version of an action is released.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
