@@ -1,0 +1,25 @@
+﻿
+> secret-santa@0.1.0 test
+> vitest run
+
+npm.cmd : [33mThe CJS build of Vite's Node API is deprecated. See 
+https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+At line:1 char:1
++ npm.cmd test 2>&1 | Out-File -FilePath "$env:TEMP\opencode\test-outpu ...
++ ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([33mThe CJS bu...e details.[39m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+[1m[7m[36m RUN [39m[27m[22m [36mv2.1.9 [39m[90mC:/Users/Shaun Aninon/.codeden/wt/secretsanta/6168a51f[39m
+
+ [32mΓ£ô[39m src/lib/storage/local.test.ts [2m([22m[2m1 test[22m[2m)[22m[90m 13[2mms[22m[39m
+ [32mΓ£ô[39m src/app/api/upload/route.test.ts [2m([22m[2m7 tests[22m[2m)[22m[90m 27[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/image-type.test.ts [2m([22m[2m9 tests[22m[2m)[22m[90m 4[2mms[22m[39m
+ [32mΓ£ô[39m src/lib/draw.test.ts [2m([22m[2m3 tests[22m[2m)[22m[90m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m20 passed[39m[22m[90m (20)[39m
+[2m   Start at [22m 11:34:17
+[2m   Duration [22m 3.34s[2m (transform 165ms, setup 1.72s, collect 519ms, tests 49ms, environment 3.77s, prepare 984ms)[22m
+
