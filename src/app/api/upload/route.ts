@@ -21,5 +21,5 @@ export async function POST(request: Request) {
     return Response.json({ error: "Only JPG, PNG, WebP and GIF images are allowed." }, { status: 415 });
   }
 
-  return Response.json(await saveFile(file, "wishlist"));
+  return Response.json(await saveFile(file, "wishlist", session.user.id));
 }
